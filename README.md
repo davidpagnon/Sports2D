@@ -58,6 +58,9 @@ https://github.com/user-attachments/assets/2ce62012-f28c-4e23-b3b8-f68931bacb77
 > - 🏀 Sports Analysis (field-based 2D motion capture)
 > - 🏥 Clinical Assessment (gait analysis in doctor's office)
 > - 🔬 Research (biomechanics studies with multiple participants)
+>
+>  --> **See [Validation studies here](https://davidpagnon.github.io/Sports2D/#validation-studies)**
+
 
 
 > [!WARNING]
@@ -107,7 +110,10 @@ Works on any smartphone!**\
 3. [Go further](#go-further)
    1. [Too slow for you?](#too-slow-for-you)
    2. [How it works](#how-it-works)
-4. [How to cite and how to contribute](#how-to-cite-and-how-to-contribute)
+4. [Cite, Contribute, Validate](#cite-contribute-validate)
+   1. [How to cite](#how-to-cite)
+   2. [How to contribute and to-do list](#how-to-contribute-and-to-do-list)
+   3. [Validation studies](#validation-studies)
 
 <br>
 
@@ -934,9 +940,10 @@ Angles are measured anticlockwise between the horizontal and the segment.
 
 <br> 
 
-# How to cite and how to contribute
+# Cite, Contribute, Validate
 
-### How to cite
+## How to cite
+
 If you use Sports2D, please cite [Pagnon, 2024](https://joss.theoj.org/papers/10.21105/joss.06849).
 
      @article{Pagnon_Sports2D_Compute_2D_2024,
@@ -952,8 +959,15 @@ If you use Sports2D, please cite [Pagnon, 2024](https://joss.theoj.org/papers/10
        year = {2024}
      }
      
+<br>
 
-### How to contribute
+### Acknowledgements:
+
+- Original idea suggested by coach [Rob Olivar](linkedin.com/in/rob-olivar-489581280).
+- Former engineering position at [Forceteck](https://forceteck.com) <img style="display:inline; vertical-align:middle; width:100px !important;" src="Content/forceteck_logo.png">.
+- Big thanks to [all the contributors](https://github.com/davidpagnon/sports2d/graphs/contributors), past and to come! Big thanks to all those who gave feedback and contributed to making this software program better, too.
+
+## How to contribute and to-do list
 
 > [!TIP]
 > If you want to contribute to Sports2D or Pose2Sim, please see [this issue](https://github.com/perfanalytics/pose2sim/issues/40) or join the Discord community! [![Discord](https://img.shields.io/discord/1183750225471492206?logo=Discord&label=Discord%20community)](https://discord.com/invite/4mXUdSFjmt)
@@ -1005,7 +1019,100 @@ Run `uv pip install sports2d --upgrade` to get the latest version.
 - [ ] **Pose refinement**. Click and move badly estimated 2D points. See [DeepLabCut](https://www.youtube.com/watch?v=bEuBKB7eqmk) for inspiration.
 - [ ] Add tools for annotating images, undistort them, take perspective into account, etc. (cf. [Kinovea](https://www.kinovea.org/features.html)).
 
-### Acknowledgements
-- Initial idea suggested by coach [Rob Olivar](linkedin.com/in/rob-olivar-489581280).
-- Big thanks to [all the contributors](https://github.com/davidpagnon/sports2d/graphs/contributors), past and to come! Big thanks to all those who gave feedback and contributed to making this software program better, too.
-- Further development supported by [Forceteck](https://forceteck.com/) <img style="display:inline; vertical-align:middle; width:100px !important;" src="Content/forceteck_logo.png">
+
+## Validation studies
+
+### Main findings
+
+- Validation studies are generally lacking and of limited quality
+- Gait events are very precise on walking
+- Accuracy and reliability results are inconsistent. Static angles on hinge joints such as elbow, knee, neck, and trunk angles agree best, while ankle had the worst agreement against goniometer measures, in addition to suffering from the largest systematic offset. Errors in walking laid between 1 and 10°, with contradictory results and diverse methods
+- Better results on the camera side than on the occluded side
+- Results after marker augmentation and inverse kinematics were never evaluated
+- Despite its lack of validation:
+  - Sports2D has been used to validate other systems such as IMUs
+  - Marker augmentation and inverse kinematics have been leveraged in sprint analysis ([SprintAI software](https://forceteck.com/coaching-solutions.html) and [Zhou et al study](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1858508/full))
+
+
+<br>
+
+**Ideal setup:**
+
+- Movements need to be planar
+- Cameras angles need to be perpendicular to the plane of movement, unless calibration is provided
+- From Pose2Sim validation, we can infer that the framerate should be 60 fps or more for dynamic tasks
+- Compression, resolution, face blurring are likely not to impact results
+- The controlateral limb kinematics are likely to be less accurate
+
+
+<br>
+
+
+### Feel free to propose your own study!
+
+In particular, we are lacking validation on:
+
+- Spatial parameters accuracy, using calibration based on height or ground-truth calibration
+- The impact of the pose model (OpenPose body_25/Body_25B, RTMPose Body_with_feet/Whole_body)
+- The impact of marker augmentation vs. no marker-augmentation
+- The impact of direct angle calculation vs. using a kinematic model (neutral or female/male)
+- Multi-person analysis
+- Acrobatic motion
+
+Find the Pose2Sim validation studies [here](https://perfanalytics.github.io/Pose2Sim/#validation-studies).
+
+<br>
+
+### 2026
+
+- *Jia, Y., Wang, A., Yao, Y., Lin, X., He, P., & Zhang, S. (2026). A monocular vision-based markerless gait analysis and rehabilitation assessment system. In 2026 International Conference on Advanced Mechatronic Systems (ICAMechS). IEEE. [https://doi.org/10.1109/ICAMechS71619.2026.11663351](https://doi.org/10.1109/ICAMechS71619.2026.11663351)*
+
+  --> Ankle and knee sagittal angles RMSE were about 5°, hip was 8° when compared with marker-based results. Gait event detection (with Pose2Sim Utility script) reached subframe accuracy @ 60 fps on Heel Strike, and 0.76 frames on Toe Off.\
+  Neither marker augmentation nor OpenSim inverse kinematics were leveraged. Evaluated on walking for one single subject, 3 trials.
+
+  <img src="Content/website/Jia2026.png" width="760">
+
+<br>
+
+- *Zhou, H., Yang, J., Lin, Z., Zhou, C., Liang, W. B., Zhang, R., ... & Huang, W. (2026). Neuromuscular strength, not sagittal-plane joint or modeled muscle–tendon kinematics, is associated with 50-m sprint performance in youth male sprinters. Frontiers in Physiology, 17, 1858508.  [https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1858508/full#h1](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1858508/full#h1)*
+
+  --> Faster sprinters had ​shorter ground contact times, longer steps, higher center-of-mass speed. No significant difference in joint angles or muscle-tendon parameters. Incidentally although not measured via Sports2D, they also had greater hamstring eccentric force, hip flexor isometric force, and standing long jump distance. Mean RMS marker error during the IK step was 28.1 mm, suggesting a good IK fit. 170 trials from 43 sprinters were analyzed, with camera framerate @ 120-136 fps.
+
+
+### 2025
+
+- *Kim, L., Kim, H., Ko, S., Lee, J. H., Cho, J., & Chang, E. (2025). Reliability and agreement of a smartphone-based markerless analysis system (Sports2D) for joint range of motion measurement. The Korean Journal of Sports Medicine, 43(4), 254-264. [https://doi.org/10.5763/kjsm.2025.43.4.254](https://doi.org/10.5763/kjsm.2025.43.4.254)*
+
+  --> High agreement (CCC ≥ 0.8): right and left elbow flexion, right hip flexion, left knee flexion, trunk flexion, neck flexion and extension.\
+  Moderate agreement (0.6 ≤ CCC < 0.8): right and left shoulder abduction, left hip flexion, right knee flexion, left shoulder flexion.\
+  Low agreement (CCC < 0.6): right shoulder flexion (0.56); right and left ankle dorsiflexion and plantarflexion (all < 0.3).\
+  Neither marker augmentation nor OpenSim inverse kinematics were leveraged. Evaluated on 17 positions performed by 50 participants, compared with goniometer measures. Smartphone camera @ 60 fps.
+
+  <img src="Content/website/Kim2025.png" width="760">
+
+<br>
+
+- *Longo, G., Sicilia, A., Bergamo, E., Zigliotto, W., Barzon, G., Rubino, A., Ruggiero, A., & Liguori, R. (2025). A straightforward IMU-based upper limb inverse kinematics compared with open-source vision algorithms. In 2025 International Workshop on Biomedical Applications, Technologies and Sensors (BATS) (pp. 212–217). IEEE. [https://doi.org/10.1109/BATS67559.2025.11336187](https://doi.org/10.1109/BATS67559.2025.11336187)*
+
+  --> Sports2D was used to validate the upper limb kinematics of 2 IMU-based IK systems. Xsens was in better agreement (RMSE 11° for elbow, 14° for shoulder) than Muse 221e, which was attributed to its lack of a magnetometer. Sagittal shoulder and elbow angles were evaluated on 30 subjects performing 5 repetitions per task, recorded with a smartphone @ unknown fps.\
+  Neither marker augmentation nor OpenSim inverse kinematics were leveraged. 
+
+<br>
+
+### 2024
+
+- *Pagnon, D., & Kim, H. (2024). Sports2D: Compute 2D human pose and angles from a video or a webcam. Journal of Open Source Software, 9(101), 6849. [https://doi.org/10.21105/joss.06849](https://doi.org/10.21105/joss.06849)*
+
+  --> Software paper.
+
+
+<br>
+
+### 2023
+
+- *Wade, L., Needham, L., Evans, M., McGuigan, P., Colyer, S., Cosker, D., & Bilzon, J. (2023). Examination of 2D frontal and sagittal markerless motion capture: Implications for markerless applications. PLoS One, 18(11), e0293917. [https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0293917](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0293917)*
+
+  --> Their method was equivalent to Sports2D without marker augmentation and inverse kinematics. Camera-side sagittal knee and hip angles were near marker-based error values, while ankles correlations were lesser for the ankle. The offset was -8.8° for the ankle, 1.5° for the knee, and -4.1° for the hip. Errors on the occluded-side knee and hip joint angles were double that of the camera side.
+
+  <img src="Content/website/Wade2023.png" width="760">
+

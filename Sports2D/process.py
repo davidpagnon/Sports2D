@@ -88,7 +88,7 @@ from Sports2D.Utilities.common import *
 from Pose2Sim.common import *
 from Pose2Sim.skeletons import *
 from Pose2Sim.calibration import toml_write
-from Pose2Sim.poseEstimation import setup_model_class_mode, setup_backend_device, setup_pose_tracker,get_face_keypoint_ids
+from Pose2Sim.poseEstimation import setup_model_class_mode, setup_backend_device, setup_pose_tracker, get_face_keypoint_ids
 from Pose2Sim.triangulation import indices_of_first_last_non_nan_chunks
 from Pose2Sim.personAssociation import *
 from Pose2Sim.filtering import *
