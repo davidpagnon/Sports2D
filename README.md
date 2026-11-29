@@ -1026,7 +1026,7 @@ Run `uv pip install sports2d --upgrade` to get the latest version.
 
 - Validation studies are generally lacking and of limited quality
 - Gait events are very precise on walking
-- Accuracy and reliability results are inconsistent. Static angles on hinge joints such as elbow, knee, neck, and trunk angles agree best, while ankle had the worst agreement against goniometer measures, in addition to suffering from the largest systematic offset. Errors in walking laid between 1 and 10°, with contradictory results and diverse methods
+- Accuracy and reliability results are inconsistent. Static angles on hinge joints such as elbow, knee, neck, and trunk angles agree best, while ankle had the worst agreement against goniometer measures, in addition to suffering from the largest systematic offset. Errors in walking lay between 1 and 10°, with contradictory results from diverse methods
 - Better results on the camera side than on the occluded side
 - Results after marker augmentation and inverse kinematics were never evaluated
 - Despite its lack of validation:
