@@ -1025,10 +1025,10 @@ Run `uv pip install sports2d --upgrade` to get the latest version.
 ### Main findings
 
 - Validation studies are generally lacking and of limited quality
+- Accuracy and reliability results are inconsistent and did not leverage marker augmentation nor inverse kinematics. 
+- Overall, angles on hinge joints such as elbow, knee, neck, and trunk angles agree best, while ankle had the worst agreement against goniometer measures, in addition to suffering from the largest systematic offset. Errors in walking lay between 1 and 10°, with contradictory results from diverse methods
+- Results were better on the camera side than on the occluded side
 - Gait events are very precise on walking
-- Accuracy and reliability results are inconsistent. Static angles on hinge joints such as elbow, knee, neck, and trunk angles agree best, while ankle had the worst agreement against goniometer measures, in addition to suffering from the largest systematic offset. Errors in walking lay between 1 and 10°, with contradictory results from diverse methods
-- Better results on the camera side than on the occluded side
-- Results after marker augmentation and inverse kinematics were never evaluated
 - Despite its lack of validation:
   - Sports2D has been used to validate other systems such as IMUs
   - Marker augmentation and inverse kinematics have been leveraged in sprint analysis ([SprintAI software](https://forceteck.com/coaching-solutions.html) and [Zhou et al study](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1858508/full))
