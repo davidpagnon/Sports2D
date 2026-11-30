@@ -1041,7 +1041,7 @@ Run `uv pip install sports2d --upgrade` to get the latest version.
 - Movements need to be planar
 - Cameras angles need to be perpendicular to the plane of movement, unless calibration is provided
 - From Pose2Sim validation, we can infer that the framerate should be 60 fps or more for dynamic tasks
-- Compression, resolution, face blurring are likely not to impact results
+- Compression up to crf=30, resolution down to SD, face blurring are likely not to impact results
 - The controlateral limb kinematics are likely to be less accurate
 
 
