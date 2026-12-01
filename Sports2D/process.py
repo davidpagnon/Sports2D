@@ -1619,7 +1619,6 @@ def process_fun(config_dict, video_file, time_range, frame_rate, output_dir):
         elif handle_LR_swap.lower() in ('live', 'online', 'greedy'):
             handle_LR_swap = True
             lr_swap_method = 'live'
-            from scipy.spatial.distance import pdist
         else:
             handle_LR_swap = True
     show_plots = config_dict.get('post-processing').get('show_graphs')
@@ -1994,6 +1993,7 @@ def process_fun(config_dict, video_file, time_range, frame_rate, output_dir):
 
                     # Fixing left/right limb swaps with optional temporal correction.
                     if handle_LR_swap and lr_swap_method == 'live' and tracking_mode == 'sports2d' and 'previous_keypoints_for_swap' in locals():
+                        from scipy.spatial.distance import pdist
                         if person_idx < len(previous_keypoints_for_swap):
                             person_keypoints = np.column_stack((person_X, person_Y))
                             
