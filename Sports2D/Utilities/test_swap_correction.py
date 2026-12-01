@@ -44,13 +44,13 @@ def test_bilateral_pairs_coco17():
     assert (15, 16) in pairs["Hip"]  # Ankle
 
 
-def test_bilateral_pairs_blazepose_case_insensitivity():
-    """Verify case-insensitive matching for BLAZEPOSE (Lknee vs RKnee)."""
+def test_bilateral_pairs_blazepose():
+    """Verify bilateral pairs for the pinned BLAZEPOSE skeleton."""
     pairs = bilateral_body_pairs(BLAZEPOSE)
     assert "Hip" in pairs
-    # Lknee (25) and RKnee (26), LAnkle (27) and RAnkle (28) must be included under Hip
+    # LKnee (25) and RKnee (26), LAnkle (27) and RAnkle (28) must be included under Hip
     hip_pairs = pairs["Hip"]
-    assert (25, 26) in hip_pairs, "BLAZEPOSE Knee (25, 26) missing due to casing mismatch"
+    assert (25, 26) in hip_pairs, "BLAZEPOSE Knee (25, 26) missing"
     assert (27, 28) in hip_pairs, "BLAZEPOSE Ankle (27, 28) missing"
     assert (29, 30) in hip_pairs  # Heel
     assert (31, 32) in hip_pairs  # BigToe
@@ -401,7 +401,7 @@ def test_bilateral_pairs_name_mapping_across_skeletons():
         (HALPE_26, [("LKnee", "RKnee"), ("LAnkle", "RAnkle"), ("LElbow", "RElbow")]),
         (COCO_17, [("LKnee", "RKnee"), ("LAnkle", "RAnkle"), ("LElbow", "RElbow")]),
         (BODY_25, [("LKnee", "RKnee"), ("LAnkle", "RAnkle"), ("LElbow", "RElbow")]),
-        (BLAZEPOSE, [("Lknee", "RKnee"), ("LAnkle", "RAnkle"), ("LElbow", "RElbow")]),
+        (BLAZEPOSE, [("LKnee", "RKnee"), ("LAnkle", "RAnkle"), ("LElbow", "RElbow")]),
     ]:
         pairs_dict = bilateral_body_pairs(skel, as_names=True)
         all_pairs = []
