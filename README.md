@@ -1028,6 +1028,8 @@ Run `uv pip install sports2d --upgrade` to get the latest version.
 - Accuracy and reliability results are inconsistent and did not leverage marker augmentation nor inverse kinematics. 
 - Overall, angles on hinge joints such as elbow, knee, neck, and trunk angles agree best, while ankle had the worst agreement against goniometer measures, in addition to suffering from the largest systematic offset. Errors in walking lay between 1 and 10°, with contradictory results from diverse methods
 - Results were better on the camera side than on the occluded side
+- Lack of detected points at the spine and the forefoot
+- Upside-down or sideways poses are not well detected
 - Gait events are very precise on walking
 - Despite its lack of validation:
   - Sports2D has been used to validate other systems such as IMUs
@@ -1040,7 +1042,7 @@ Run `uv pip install sports2d --upgrade` to get the latest version.
 
 - Movements need to be planar
 - Cameras angles need to be perpendicular to the plane of movement, unless calibration is provided
-- From Pose2Sim validation, we can infer that the framerate should be 60 fps or more for dynamic tasks
+- The framerate should be 60 fps or more for dynamic tasks
 - Compression up to crf=30, resolution down to SD, face blurring are likely not to impact results
 - The controlateral limb kinematics are likely to be less accurate
 
