@@ -1076,6 +1076,15 @@ Find the Pose2Sim validation studies [here](https://perfanalytics.github.io/Pose
 
 <br>
 
+- *Fonseca, P., Monteiro, S. M., Sousa, M., Fernandes, R. J., & Vilas-Boas, J. P. MARKERLESS MOTION CAPTURE IN WATER EXERCISE: THE AQUABIKE. Hip, 21(11.5), 20-0. [https://www.researchgate.net/profile/Pedro-Fonseca-27/publication/418688441_Markerless_motion_capture_in_water_exercise_the_Aquabike/links/6b0ff98b2677ce038af87ec5/Markerless-motion-capture-in-water-exercise-the-Aquabike.pdf](https://www.researchgate.net/profile/Pedro-Fonseca-27/publication/418688441_Markerless_motion_capture_in_water_exercise_the_Aquabike/links/6b0ff98b2677ce038af87ec5/Markerless-motion-capture-in-water-exercise-the-Aquabike.pdf)*
+
+  --> Sports2D lower-body angle results were consistent with Kinovea's. Maximum knee angles were larger and minimum angles were smaller for Sports2D (about 1° bias).\
+  Neither marker augmentation nor OpenSim inverse kinematics were leveraged. Evaluated on aquatic cycling with 8 subjects, pedaling at 3 different speeds.
+
+  <img src="Content/website/Fonseca2026.png" width="760">
+
+<br>
+
 - *Zhou, H., Yang, J., Lin, Z., Zhou, C., Liang, W. B., Zhang, R., ... & Huang, W. (2026). Neuromuscular strength, not sagittal-plane joint or modeled muscle–tendon kinematics, is associated with 50-m sprint performance in youth male sprinters. Frontiers in Physiology, 17, 1858508.  [https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1858508/full#h1](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1858508/full#h1)*
 
   --> Faster sprinters had ​shorter ground contact times, longer steps, higher center-of-mass speed. No significant difference in joint angles or muscle-tendon parameters. Incidentally although not measured via Sports2D, they also had greater hamstring eccentric force, hip flexor isometric force, and standing long jump distance. Mean RMS marker error during the IK step was 28.1 mm, suggesting a good IK fit. 170 trials from 43 sprinters were analyzed, with camera framerate @ 120-136 fps.
